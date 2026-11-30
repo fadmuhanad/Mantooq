@@ -30,8 +30,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 canvas{width:100%;background:#000;border-radius:8px;display:block}
+video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 #drop{border:2px dashed var(--g);border-radius:10px;padding:34px 10px;text-align:center;cursor:pointer}
-#st{font-size:13px;min-height:22px;margin-top:8px}
+.st{font-size:13px;min-height:22px;margin-top:8px}
 .ln{display:grid;grid-template-columns:62px 62px 1fr 28px;gap:6px;margin-bottom:6px;align-items:center}
 .ln input{padding:5px 6px;font-size:13px}
 .ln .x{background:transparent;color:var(--g);padding:2px;border:1px solid var(--line)}
@@ -62,7 +63,7 @@ canvas{width:100%;background:#000;border-radius:8px;display:block}
       <button id="exp" disabled>تصدير الفيديو بالكابشن</button>
     </div>
     <p style="font-size:13px;margin:8px 0 0;opacity:.8">التصدير يتم بسرعة التشغيل الطبيعية: مقطع دقيقة ياخذ دقيقة. لا تغلق الصفحة أثناءه.</p>
-    <div id="st" role="status"></div>
+    <div class="st" role="status"></div>
   </section>
 </div>
 <div>
@@ -81,6 +82,7 @@ canvas{width:100%;background:#000;border-radius:8px;display:block}
     <label for="wpl">عدد الكلمات في السطر الواحد: <b id="wplv">4</b></label>
     <input id="wpl" type="range" min="1" max="8" value="4">
     <div class="row"><button id="go" disabled>ابدأ التفريغ</button></div>
+    <div class="st" role="status"></div>
   </section>
   <section>
     <h2>شكل الكابشن</h2>
@@ -114,7 +116,7 @@ canvas{width:100%;background:#000;border-radius:8px;display:block}
 const $=id=>document.getElementById(id);
 const v=$('v'),cv=$('c'),ctx=cv.getContext('2d');
 let file=null,lines=[],busy=false;
-const st=t=>$('st').textContent=t;
+const st=t=>document.querySelectorAll('.st').forEach(e=>e.textContent=t);
 
 /* ---------- تحميل الملف ---------- */
 $('drop').onclick=()=>$('file').click();
